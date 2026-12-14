@@ -19,6 +19,14 @@ GPIO:
     Signal: GPXTI5
     GPXTI: true
 Peripherals:
+  TIM:
+    TIM10:
+      Period: 1000
+      Channels:
+        CH1:
+          Label: PF6
+          PWM: true
+          Complementary: false
   SPI:
     SPI1:
       BaudRate: 5.25 MBits/s

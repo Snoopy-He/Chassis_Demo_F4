@@ -1,0 +1,86 @@
+modules:
+  - module: scu-hotpot/DJIMotor
+    id: wheel_0
+    args:
+      - id: 1
+      - type: DJIMotor::MotorType::GM6020
+      - actual_total_ratio: 1.0f
+      - init_pos_degree: 0.0f
+      - topic_name: "/wheel_0"
+      - torque_topic_name: "/wheel_0/torque_cmd"
+      - command_timeout_ms: 100
+      
+  - module: scu-hotpot/DJIMotor
+    id: wheel_1
+    args:
+      - id: 1
+      - type: DJIMotor::MotorType::GM6020
+      - actual_total_ratio: 1.0f
+      - init_pos_degree: 0.0f
+      - topic_name: "/wheel_1"
+      - torque_topic_name: "/wheel_1/torque_cmd"
+      - command_timeout_ms: 100
+
+  - module: scu-hotpot/DJIMotor
+    id: wheel_2
+    args:
+      - id: 1
+      - type: DJIMotor::MotorType::GM6020
+      - actual_total_ratio: 1.0f
+      - init_pos_degree: 0.0f
+      - topic_name: "/wheel_2"
+      - torque_topic_name: "/wheel_2/torque_cmd"
+      - command_timeout_ms: 100
+
+  - module: scu-hotpot/DJIMotor
+    id: wheel_3
+    args:
+      - id: 1
+      - type: DJIMotor::MotorType::GM6020
+      - actual_total_ratio: 1.0f
+      - init_pos_degree: 0.0f
+      - topic_name: "/wheel_3"
+      - torque_topic_name: "/wheel_3/torque_cmd"
+      - command_timeout_ms: 100
+
+  - module: scu-hotpot/CanManager
+    id: canmanager_0
+    args:
+      - can_buses:'{CanManager::CANBus::Classic(can1, {&wheel_0, &wheel_1, &wheel_2, &wheel_3}, "can1")}'
+      - period_ms: 10
+      - task_stack_depth: 1024
+      - task_priority: LibXR::Thread::Priority::HIGH
+      - start_thread: false
+
+  - module: scu-hotpot/BMI088
+    id: bmi088_0
+    args:
+      - spi: spi1
+      - cs_accl: CS_ACCEL
+      - cs_gyro: CS_GYRO
+      - int_gyro: INT_GYRO
+      - pwm: pwm_tim10_ch1
+      - freq: BMI088::GyroFreq::GYRO_2000HZ_BW532HZ
+      - accl_freq: BMI088::AcclFreq::ACCL_1600HZ
+      - gyro_range: BMI088::GyroRange::DEG_2000DPS
+      - accl_range: BMI088::AcclRange::ACCL_24G
+      - rotation: '{1.0f, 0.0f, 0.0f, 0.0f}'
+      - pid_param:
+          k: 1.0f
+          p: 0.0f
+          i: 0.0f
+          d: 0.0f
+          i_limit: 0.0f
+          out_limit: 0.0f
+          cycle: false
+      - gyro_topic_name: "bmi088_gyro"
+      - accl_topic_name: "bmi088_accl"
+      - target_temperature: 45.0f
+      - task_stack_depth: 2048
+      
+  - module: scu-hotpot/RemoteControl
+    id: remotecontrol_0
+    template_args:
+      - 
+settings:
+  monitor_sleep_ms: 1000

@@ -7,6 +7,7 @@
 #include "stm32_can.hpp"
 #include "stm32_gpio.hpp"
 #include "stm32_power.hpp"
+#include "stm32_pwm.hpp"
 #include "stm32_spi.hpp"
 #include "stm32_timebase.hpp"
 #include "stm32_uart.hpp"
@@ -22,6 +23,7 @@ extern CAN_HandleTypeDef hcan1;
 extern CAN_HandleTypeDef hcan2;
 extern IWDG_HandleTypeDef hiwdg;
 extern SPI_HandleTypeDef hspi1;
+extern TIM_HandleTypeDef htim10;
 extern TIM_HandleTypeDef htim14;
 extern UART_HandleTypeDef huart1;
 extern UART_HandleTypeDef huart3;
@@ -53,6 +55,9 @@ extern "C" void app_main(void)
   static STM32GPIO INT_ACCEL(INT_ACCEL_GPIO_Port, INT_ACCEL_Pin, EXTI4_IRQn);
   static STM32GPIO INT_GYRO(INT_GYRO_GPIO_Port, INT_GYRO_Pin, EXTI9_5_IRQn);
 
+  // PWM
+  static STM32PWM pwm_tim10_ch1(&htim10, TIM_CHANNEL_1, false);
+
   // SPI, UART, CAN
   static STM32SPI spi1(&hspi1, spi1_rx_buf, spi1_tx_buf, 3);
   static STM32UART usart1(&huart1, usart1_rx_buf, usart1_tx_buf, 5);
@@ -76,6 +81,8 @@ extern "C" void app_main(void)
   XR_REGISTER(CS_GYRO, LibXR::GPIO);
   XR_REGISTER(INT_ACCEL, LibXR::GPIO);
   XR_REGISTER(INT_GYRO, LibXR::GPIO);
+
+  XR_REGISTER(pwm_tim10_ch1, LibXR::PWM);
 
   XR_REGISTER(spi1, LibXR::SPI);
 
